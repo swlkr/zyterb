@@ -28,11 +28,21 @@ You can provide your Zyte API key via an environment variable:
 export ZYTE_API_KEY='your_api_key_here'
 ```
 
-Or pass it when initializing the client:
+Or via a configuration block:
 
 ```ruby
 require 'zyterb'
 
+Zyterb.configure do |config|
+  config.api_key = 'your_api_key_here'
+end
+
+client = Zyterb::Client.new
+```
+
+Or pass it when initializing the client:
+
+```ruby
 client = Zyterb::Client.new(api_key: 'your_api_key_here')
 ```
 
